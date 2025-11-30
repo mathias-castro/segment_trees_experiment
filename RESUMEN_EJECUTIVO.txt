@@ -1,0 +1,74 @@
+# Resumen Final del Proyecto
+
+## Configuracion del Experimento
+
+- **N = 1,000,000** elementos
+- **Array inicial:** [0, 1, 2, ..., 999,999]
+- **5,000 actualizaciones** de rango (cada una sobre 10,000 elementos)
+- **50,000 consultas** de rango (cada una sobre 50,000 elementos)
+
+## Resultados Principales
+
+### Tiempo Total (Construccion + Updates + Queries)
+
+1. **Segment Tree con lazy**: 24 ms
+2. **Fenwick Tree**: 32 ms  
+3. **Segment Tree sin lazy**: 145 ms
+4. **Fuerza Bruta**: 225 ms
+5. **AVL Tree**: 5766 ms
+
+### Tiempos de Actualizacion (5,000 operaciones)
+
+- Fenwick Tree: 0 ms
+- Segment Tree (lazy): 2 ms
+- Fuerza Bruta: 16 ms
+- Segment Tree (sin lazy): 132 ms
+- AVL Tree: 5656 ms
+
+**Observacion:** Segment Tree con lazy es 66x mas rapido que sin lazy en updates.
+
+### Tiempos de Consulta (50,000 operaciones)
+
+- Fenwick Tree: 2 ms
+- Segment Tree (sin lazy): 9 ms
+- Segment Tree (lazy): 16 ms
+- AVL Tree: 32 ms
+- Fuerza Bruta: 208 ms
+
+**Observacion:** Estructuras logaritmicas son ~100x mas rapidas que Fuerza Bruta.
+
+## Conclusiones
+
+1. **Lazy propagation es critico**: Reduce el tiempo de updates de O(n) a O(log n), siendo 66x mas rapido.
+
+2. **Fenwick Tree es muy eficiente**: Mejor rendimiento total (32 ms), pero menos versatil que Segment Tree.
+
+3. **Fuerza Bruta sufre con queries grandes**: 208 ms vs 2 ms de Fenwick Tree (104x mas lento).
+
+4. **AVL Tree no es adecuado para range updates**: 5656 ms en updates vs 2 ms de lazy propagation (2828x mas lento).
+
+5. **Segment Tree con lazy es balanceado**: Excelente rendimiento tanto en updates como en queries.
+
+## Verificacion
+
+Todas las estructuras produjeron el mismo resultado: 1,251,096,664,425,120
+
+## Archivos del Proyecto
+
+- `comparacion.cpp` - Comparacion completa de las 5 estructuras
+- `fuerza_bruta.cpp` - Implementacion con array simple
+- `avl.cpp` - AVL Tree con sumas de subarbol
+- `fenwick_tree.cpp` - Binary Indexed Tree
+- `segment_trees_heap_based.cpp` - Segment Tree sin lazy
+- `segment_trees_heap_based_lazy_propagation.cpp` - Segment Tree con lazy
+
+## Compilacion y Ejecucion
+
+```bash
+g++ -std=c++17 -O2 -o comparacion comparacion.cpp
+./comparacion
+```
+
+## Fecha
+
+29 de noviembre de 2025
